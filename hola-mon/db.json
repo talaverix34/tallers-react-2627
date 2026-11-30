@@ -7,13 +7,19 @@
     },
     {
       "id": "2",
-      "text": "Practicar useContext",
+      "text": "Practicar useContext ok",
       "feta": false
     },
     {
       "id": "3",
       "text": "Preparar el CRUD amb json-server",
       "feta": false
+    },
+    {
+      "text": "gttqqtht4",
+      "feta": false,
+      "id": "etszKwp85Hg"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

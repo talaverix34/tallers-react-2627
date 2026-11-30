@@ -1,16 +1,20 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
+import { Provider } from 'react-redux'
+import store from './store/store.js'
+import { carregarTasques } from './features/tasques/tasquesSlice.js'
 import './index.css'
 import App from './App.jsx'
-import TasquesProvider from './context/TasquesProvider.jsx'
+
+store.dispatch(carregarTasques())
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <TasquesProvider>
+    <Provider store={store}>
+      <BrowserRouter>
         <App />
-      </TasquesProvider>
-    </BrowserRouter>
+      </BrowserRouter>
+    </Provider>
   </StrictMode>,
 )

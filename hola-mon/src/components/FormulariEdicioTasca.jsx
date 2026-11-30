@@ -1,5 +1,5 @@
-import { useState, useContext, useEffect } from 'react'
-import { TasquesContext } from '../context/TasquesContext.js'
+import { useState, useEffect } from 'react'
+import { useTasques } from '../hooks/useTasques.js'
 import Boto from './Boto.jsx'
 import Missatge from './Missatge.jsx'
 
@@ -7,7 +7,7 @@ function FormulariEdicioTasca({ tasca }) {
   const [text, setText] = useState(tasca.text)
   const [error, setError] = useState('')
   const [desat, setDesat] = useState(false)
-  const { editaTasca, enviant } = useContext(TasquesContext)
+  const { editaTasca, enviant } = useTasques()
 
   useEffect(() => {
     setText(tasca.text)

@@ -1,13 +1,10 @@
-import { useContext } from 'react'
 import { Link } from 'react-router'
-import { TasquesContext } from '../context/TasquesContext.js'
+import { useTasques } from '../hooks/useTasques.js'
 
 function Tasca({ tasca }) {
-  // Leemos 'enviant' para desactivar el botón mientras hay una petición en curso
-  const { toggleTasca, eliminaTasca, enviant } = useContext(TasquesContext)
+  const { toggleTasca, eliminaTasca, enviant } = useTasques()
 
   function handleElimina() {
-    // Repte opcional: pedir confirmación antes de lanzar el DELETE al servidor
     if (!window.confirm(`Vols eliminar la tasca "${tasca.text}"?`)) return
     eliminaTasca(tasca.id)
   }

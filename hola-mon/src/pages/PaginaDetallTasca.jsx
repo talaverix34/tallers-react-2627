@@ -1,6 +1,5 @@
-import { useContext } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
-import { TasquesContext } from '../context/TasquesContext.js'
+import { useTasques } from '../hooks/useTasques.js'
 import Targeta from '../components/Targeta.jsx'
 import Missatge from '../components/Missatge.jsx'
 import FormulariEdicioTasca from '../components/FormulariEdicioTasca.jsx'
@@ -16,7 +15,7 @@ function PaginaDetallTasca() {
     recarregaTasques,
     toggleTasca,
     eliminaTasca,
-  } = useContext(TasquesContext)
+  } = useTasques()
   const navigate = useNavigate()
 
   if (carregant) {

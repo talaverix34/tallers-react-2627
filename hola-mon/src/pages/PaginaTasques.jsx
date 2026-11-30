@@ -1,10 +1,16 @@
-import { useState, useContext, useEffect } from 'react'
-import { TasquesContext } from '../context/TasquesContext.js'
+import { useState, useEffect } from 'react'
+import { useTasques } from '../hooks/useTasques.js'
 import Targeta from '../components/Targeta.jsx'
 import FormulariTasca from '../components/FormulariTasca.jsx'
 import LlistaTasques from '../components/LlistaTasques.jsx'
 import FiltreTasques from '../components/FiltreTasques.jsx'
 import Missatge from '../components/Missatge.jsx'
+import { useSelector } from 'react-redux'
+import {
+  selectTotalTasques,
+  selectTasquesPendents,
+  selectTasquesFetes,
+} from '../features/tasques/tasquesSelectors.js'
 
 // LÒGICA DEL FILTRE LOCAL (es manté a localStorage)
 const CLAU_FILTRE = 'hola-mon.filtre'
@@ -23,7 +29,7 @@ function llegeixFiltre() {
 
 function PaginaTasques() {
   const { tasques, carregant, error, errorAccio, recarregaTasques } =
-    useContext(TasquesContext)
+    useTasques()
 
   const [filtre, setFiltre] = useState(llegeixFiltre)
 
@@ -35,9 +41,9 @@ function PaginaTasques() {
     }
   }, [filtre])
 
-  const totalTasques = tasques.length
-  const tasquesPendents = tasques.filter((tasca) => !tasca.feta).length
-  const tasquesFetes = tasques.filter((tasca) => tasca.feta).length
+  const totalTasques = useSelector(selectTotalTasques)
+  const tasquesPendents = useSelector(selectTasquesPendents)
+  const tasquesFetes = useSelector(selectTasquesFetes)
 
   return (
     <div className="flex flex-col items-center">
