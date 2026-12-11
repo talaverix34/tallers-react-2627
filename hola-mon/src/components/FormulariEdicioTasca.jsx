@@ -69,13 +69,15 @@ function FormulariEdicioTasca({ tasca }) {
         onChange={gestionarCanvi}
         disabled={enviant}
         maxLength={80}
-        className="border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:bg-slate-100 disabled:text-slate-400"
+        aria-invalid={error ? 'true' : 'false'}
+        aria-describedby={error ? 'error-edita-tasca' : undefined}
+        className="border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-cyan-600 disabled:bg-slate-100 disabled:text-slate-500"
       />
 
-      {error && <Missatge text={error} tipus="error" />}
+      {error && <Missatge id="error-edita-tasca" text={error} tipus="error" />}
 
       {desat && (
-        <p className="text-sm font-medium text-green-600 text-center">
+        <p role="status" className="text-sm font-medium text-green-700 text-center">
           Canvis desats
         </p>
       )}

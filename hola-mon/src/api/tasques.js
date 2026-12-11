@@ -1,4 +1,8 @@
-const URL_TASQUES = 'http://localhost:3001/tasques'
+const API_URL = (
+  import.meta.env.VITE_API_URL || 'http://localhost:3001'
+).replace(/\/$/, '')
+
+const URL_TASQUES = `${API_URL}/tasques`
 
 // 1. LLEGIR TASQUES (GET)
 export async function obteTasques(signal) {

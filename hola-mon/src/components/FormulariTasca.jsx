@@ -42,15 +42,17 @@ function FormulariTasca() {
         maxLength={80}
         placeholder="Escriu una tasca..."
         autoComplete="off"
-        className="border border-slate-300 rounded-lg px-4 py-2 my-4 mx-2 focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:bg-slate-100 disabled:text-slate-400"
+        aria-invalid={error ? 'true' : 'false'}
+        aria-describedby={error ? 'error-tasca' : undefined}
+        className="border border-slate-300 rounded-lg px-4 py-2 my-4 mx-2 focus:outline-none focus:ring-2 focus:ring-cyan-600 disabled:bg-slate-100 disabled:text-slate-500"
       />
-      <p className="text-right text-sm text-slate-500 mb-2">
+      <p className="text-right text-sm text-slate-600 mb-2">
         {text.length}/80
       </p>
 
       {error && (
-        <div id="error-tasca" className="mb-4 text-red-600">
-          <Missatge text={error} tipus="error" />
+        <div className="mb-4">
+          <Missatge id="error-tasca" text={error} tipus="error" />
         </div>
       )}
 

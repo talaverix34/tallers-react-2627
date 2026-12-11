@@ -125,6 +125,7 @@ function PaginaDetallTasca() {
               type="button"
               disabled={enviant}
               onClick={handleElimina}
+              aria-label={`Elimina la tasca ${tasca.text}`}
               className="py-2 px-4 rounded-lg font-semibold text-white bg-red-500 hover:bg-red-600 transition cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {enviant ? 'Eliminant...' : 'Elimina'}

@@ -73,7 +73,10 @@ function PaginaTasques() {
               </div>
             )}
 
-            <div className="mt-4 flex justify-center gap-4 text-sm font-medium text-slate-600">
+            <div
+              aria-live="polite"
+              className="mt-4 flex justify-center gap-4 text-sm font-medium text-slate-700"
+            >
               <span>Total: {totalTasques}</span>
               <span>|</span>
               <span>Pendents: {tasquesPendents}</span>

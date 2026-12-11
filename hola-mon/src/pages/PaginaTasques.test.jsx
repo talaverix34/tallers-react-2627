@@ -85,7 +85,9 @@ describe('PaginaTasques - interaccions', () => {
     })
     renderAmbProviders(<PaginaTasques />, { store })
 
-    await user.click(screen.getByRole('button', { name: 'Elimina' }))
+    await user.click(
+      screen.getByRole('button', { name: /elimina la tasca comprar pa/i }),
+    )
 
     expect(
       await screen.findByText('No hi ha tasques per mostrar amb aquest filtre.'),
